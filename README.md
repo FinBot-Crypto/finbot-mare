@@ -10,10 +10,11 @@ A estratégia aplica três telas sobre a mesma moeda:
 
 O serviço consome `market.universe.v1`, grava cada avaliação em `mare_signals` e, quando todos os gates forem liberados, publica `trade.order.v1`. O Core é o único executor.
 
-O padrão de deploy é shadow: `MARE_LIVE_ORDERS_ENABLED=false` e o bloco `mare` permanece desligado até a validação dos sinais.
+Em produção, `MARE_LIVE_ORDERS_ENABLED=true` e o bloco `mare` estão ativos.
+O serviço publica somente ordens aceitas; o Core é o único executor e impõe
+o teto final de US$25 por ordem. O valor nominal inicial da Maré é US$10.
 
 ```bash
 python -m pytest -q
 docker compose --env-file .env up -d --build
 ```
-
