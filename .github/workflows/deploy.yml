@@ -25,7 +25,9 @@ jobs:
           docker exec -i crypto-postgres psql -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$DB_NAME" < scripts/migrations/006_mare_schema.sql
       - name: Build and start Maré
         working-directory: /root/finbot-mare
-        run: docker compose --env-file .env up -d --build
+        run: |
+          set -e
+          docker rm -f fb-mare 2>/dev/null || true
+          docker compose --env-file .env up -d --build
       - name: Health check
         run: docker ps --filter name=fb-mare --format '{{.Names}} {{.Status}}'
-
