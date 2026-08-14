@@ -63,7 +63,12 @@ class MareService:
             live_enabled = block_enabled and self.config.live_orders_enabled and bool(db_live_enabled)
             self.repository.save_signal(payload, block_enabled, live_enabled)
             if signal.accepted and live_enabled:
-                order = build_order(signal, self.config.notional_usdt)
+                notional_usdt = settings.get("mare.notional_usdt", self.config.notional_usdt)
+                try:
+                    notional_usdt = float(notional_usdt)
+                except (TypeError, ValueError):
+                    notional_usdt = self.config.notional_usdt
+                order = build_order(signal, notional_usdt)
                 if validate_trade_order:
                     order = validate_trade_order(order)
                 await self.js.publish("trade.order.v1", json.dumps(order).encode())

@@ -25,5 +25,10 @@ INSERT INTO block_settings (block_id, key, value) VALUES
     ('mare', 'mare.tide_timeframe', '"4h"'),
     ('mare', 'mare.wave_timeframe', '"1h"'),
     ('mare', 'mare.ripple_timeframe', '"15m"'),
+    ('mare', 'mare.notional_usdt', '10'),
     ('mare', 'mare.live_orders_enabled', 'false')
 ON CONFLICT (block_id, key) DO NOTHING;
+
+INSERT INTO block_budgets (block_id, allocated_usdt, realized_pnl)
+VALUES ('mare', 10, 0)
+ON CONFLICT (block_id) DO NOTHING;

@@ -23,3 +23,9 @@ def test_signal_contains_three_screens():
     assert signal.wave.state in {"pullback", "extended"}
     assert signal.ripple.state in {"up", "down"}
     assert 0 <= signal.score <= 1
+
+
+def test_signal_contract_exposes_wave_rsi_at_top_level():
+    frame = make_frame(100, 0.1)
+    payload = evaluate("BTC/USDT", frame, frame, frame).as_dict()
+    assert payload["rsi"] == payload["wave"]["value"]

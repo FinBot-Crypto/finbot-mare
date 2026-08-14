@@ -30,6 +30,10 @@ class MareSignal:
 
     def as_dict(self) -> dict:
         data = asdict(self)
+        # Keep the wave RSI available at the contract's top level as well as
+        # inside the detailed screen. Consumers should not need to know the
+        # internal layout of the three-screen analysis to render it.
+        data["rsi"] = self.wave.value
         return data
 
 
