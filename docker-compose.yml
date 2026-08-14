@@ -1,0 +1,27 @@
+services:
+  fb-mare:
+    build:
+      context: .
+      dockerfile: services/fb-mare/Dockerfile
+    container_name: fb-mare
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      NATS_URL: ${NATS_URL:-nats://crypto-nats:4222}
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@crypto-postgres:5432/${DB_NAME}
+      BINANCE_API_KEY: ${BINANCE_API_KEY}
+      BINANCE_API_SECRET: ${BINANCE_API_SECRET}
+      MARE_UNIVERSE_SUBJECT: ${MARE_UNIVERSE_SUBJECT:-market.universe.v1}
+      MARE_LIVE_ORDERS_ENABLED: ${MARE_LIVE_ORDERS_ENABLED:-false}
+      MARE_NOTIONAL_USDT: ${MARE_NOTIONAL_USDT:-10}
+      MARE_MIN_SCORE: ${MARE_MIN_SCORE:-0.65}
+      MARE_TIDE_TIMEFRAME: ${MARE_TIDE_TIMEFRAME:-4h}
+      MARE_WAVE_TIMEFRAME: ${MARE_WAVE_TIMEFRAME:-1h}
+      MARE_RIPPLE_TIMEFRAME: ${MARE_RIPPLE_TIMEFRAME:-15m}
+      MARE_MAX_ASSETS: ${MARE_MAX_ASSETS:-20}
+    networks: [crypto-network]
+
+networks:
+  crypto-network:
+    external: true
+
